@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pet Shop e Veterinária Shopping dos Animais / Asa Sul — Veterinária, Pet Shop e Banho & Tosa · Asa Sul, Brasília</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   IDENTIDADE VISUAL — Pet Shop e Veterinária Shopping dos Animais / Asa Sul
+   Verde fachada : #1A9E6F  (extraído da foto)
+   Coral/Salmão  : #E8614A  (destaque caloroso)
+   Marinho       : #1E3A5F  (confiança)
+   Creme         : #FDF8F4
+   ══════════════════════════════════════════ */
+:root{
+  --green:   #1A9E6F;
+  --green-d: #137A54;
+  --green-l: #E3F7EF;
+  --coral:   #E8614A;
+  --coral-d: #C44A34;
+  --coral-l: #FEF0ED;
+  --navy:    #1E3A5F;
+  --navy-l:  #EEF3FA;
+  --cream:   #FDF8F4;
+  --warm:    #F6F0EB;
+  --dark:    #1A1A1A;
+  --mid:     #4A4A4A;
+  --muted:   #8A8A8A;
+  --white:   #FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+
+/* ── REVEAL ──────────────────────────────── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease}
+.rv-l.in{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
+.rv-r.in{opacity:1;transform:translateX(0)}
+
+/* ── BASE ────────────────────────────────── */
+.eyebrow{
+  display:inline-block;font-size:.63rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--coral);margin-bottom:.75rem;
+}
+.display{font-family:'Playfair Display',serif}
+section{position:relative}
+
+/* ── BUTTONS ─────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.87rem;
+  letter-spacing:.02em;padding:.85rem 1.85rem;border-radius:50px;
+  cursor:pointer;transition:all .25s;text-decoration:none;
+  white-space:nowrap;border:none;
+}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-d);transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,158,111,.32)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-d);transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,97,74,.32)}
+.btn-outline-green{background:transparent;border:2px solid var(--green);color:var(--green)}
+.btn-outline-green:hover{background:var(--green);color:#fff;transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--green)}
+.btn-white:hover{background:var(--green-l);transform:translateY(-2px)}
+.btn-ghost-w{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:transparent;border:2px solid rgba(255,255,255,.45);color:#fff;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.87rem;
+  padding:.85rem 1.85rem;border-radius:50px;text-decoration:none;transition:all .25s;
+}
+.btn-ghost-w:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+/* ── NAV ─────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,box-shadow .4s,padding .3s;
+}
+nav.scrolled{
+  background:rgba(253,248,244,.96);
+  box-shadow:0 2px 24px rgba(0,0,0,.08);
+  backdrop-filter:blur(12px);padding:.8rem 2rem;
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;text-decoration:none;transition:color .3s;line-height:1.2}
+.nav-logo span{color:var(--green)}
+nav.scrolled .nav-logo{color:var(--dark)}
+nav.scrolled .nav-logo span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links a{font-size:.84rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--green);transform:scaleX(0);transition:transform .3s;border-radius:2px}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+nav.scrolled .nav-links a{color:var(--mid)}
+nav.scrolled .nav-links a:hover{color:var(--green)}
+#mnav{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+#mmenu{
+  display:none;position:fixed;inset:0;z-index:190;
+  background:rgba(253,248,244,.98);backdrop-filter:blur(16px);
+  flex-direction:column;align-items:center;justify-content:center;gap:1.75rem;
+}
+#mmenu.open{display:flex}
+#mmenu a{font-size:1.45rem;font-weight:700;color:var(--dark);text-decoration:none;transition:color .2s}
+#mmenu a:hover{color:var(--green)}
+
+/* ── HERO ────────────────────────────────── */
+.hero{
+  min-height:100svh;display:flex;align-items:center;
+  background:linear-gradient(160deg,rgba(26,62,95,.92) 0%,rgba(26,158,111,.72) 60%,rgba(26,62,95,.88) 100%),
+             url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=85&fit=crop') center/cover no-repeat;
+  overflow:hidden;padding-top:5rem;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 65% 40%,rgba(26,158,111,.2) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;padding:4rem 2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;
+  color:#fff;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem;
+}
+.hero h1 em{color:var(--green);font-style:italic}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:.75rem;max-width:460px}
+.hero-nota{
+  display:inline-flex;align-items:center;gap:.75rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:50px;padding:.55rem 1.1rem;margin-bottom:2rem;
+  backdrop-filter:blur(6px);
+}
+.hero-nota .stars{color:#F59E0B;font-size:.9rem;letter-spacing:.06em}
+.hero-nota p{color:rgba(255,255,255,.85);font-size:.82rem;font-weight:600}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2.5rem}
+
+/* Trust strip */
+.hero-trust{display:flex;flex-wrap:wrap;gap:1.25rem}
+.trust-chip{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:50px;padding:.45rem .9rem;
+  font-size:.77rem;font-weight:600;color:rgba(255,255,255,.85);
+}
+.trust-chip svg{color:var(--green);flex-shrink:0}
+
+/* Hero photo card */
+.hero-photo-card{
+  border-radius:24px;overflow:hidden;position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.hero-photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.hero-photo-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,62,95,.7) 0%,transparent 50%);
+}
+.hero-photo-bottom{
+  position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.hero-photo-tag{
+  background:var(--green);color:#fff;
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:.45rem .9rem;border-radius:50px;
+}
+.hero-google-badge{
+  background:rgba(255,255,255,.95);border-radius:14px;
+  padding:.65rem .9rem;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.hero-google-badge .grate{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--dark);line-height:1}
+.hero-google-badge .gstars{color:#F59E0B;font-size:.7rem}
+.hero-google-badge .gcount{font-size:.6rem;color:var(--muted);font-weight:600}
+
+/* Float badge */
+.float-badge{
+  position:absolute;top:-1.25rem;right:-1.25rem;
+  background:var(--coral);color:#fff;border-radius:16px;
+  padding:.85rem 1rem;text-align:center;
+  box-shadow:0 8px 24px rgba(232,97,74,.4);
+  animation:floatBadge 4s ease-in-out infinite;
+}
+.float-badge p:first-child{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;line-height:1}
+.float-badge p:last-child{font-size:.62rem;font-weight:700;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ── STATS ───────────────────────────────── */
+.stats-bar{background:var(--navy);padding:2.25rem 2rem;overflow:hidden;position:relative}
+.stats-bar::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(26,158,111,.12) 0%,rgba(232,97,74,.08) 100%);
+}
+.stats-inner{
+  max-width:1100px;margin:0 auto;position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.stat{text-align:center;padding:1rem}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;
+  color:var(--green);line-height:1;margin-bottom:.3rem;
+}
+.stat-l{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase}
+.stat-divider{width:1px;background:rgba(255,255,255,.08);align-self:center;height:48px}
+
+/* ── SERVIÇOS ────────────────────────────── */
+.services{padding:7rem 2rem;background:var(--white)}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;
+  color:var(--dark);letter-spacing:-.025em;margin-bottom:.7rem;
+}
+.sec-head p{font-size:.95rem;color:var(--muted);max-width:460px;margin:0 auto;line-height:1.7}
+.svc-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.svc-card{
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+  transition:transform .3s,box-shadow .3s;position:relative;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,.12)}
+.svc-img{aspect-ratio:3/4;overflow:hidden;position:relative}
+.svc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.svc-card:hover .svc-img img{transform:scale(1.06)}
+.svc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,62,95,.88) 0%,rgba(26,62,95,.15) 55%,transparent 100%);
+}
+.svc-body{position:absolute;bottom:0;left:0;right:0;padding:1.6rem}
+.svc-badge{
+  display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .8rem;border-radius:50px;margin-bottom:.85rem;
+}
+.badge-green{background:var(--green);color:#fff}
+.badge-coral{background:var(--coral);color:#fff}
+.badge-navy{background:var(--navy);color:#fff}
+.svc-icon{
+  width:42px;height:42px;background:rgba(255,255,255,.15);
+  backdrop-filter:blur(6px);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:.8rem;border:1px solid rgba(255,255,255,.2);
+}
+.svc-body h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
+.svc-body p{color:rgba(255,255,255,.75);font-size:.8rem;line-height:1.55}
+
+/* ── SOBRE / FACHADA ─────────────────────── */
+.sobre{padding:7rem 2rem;background:var(--cream);overflow:hidden}
+.sobre-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+/* Foto real da fachada em destaque */
+.fachada-wrap{position:relative}
+.fachada-frame{
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 20px 56px rgba(26,62,95,.18);
+  aspect-ratio:4/3;
+}
+.fachada-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.fachada-sticker{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  background:var(--white);border-radius:16px;padding:1.1rem 1.4rem;
+  box-shadow:0 8px 28px rgba(0,0,0,.12);display:flex;align-items:center;gap:.85rem;
+}
+.fachada-sticker-icon{
+  width:46px;height:46px;background:var(--green-l);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0;
+}
+.fachada-sticker p:first-child{font-weight:700;font-size:.9rem;color:var(--dark)}
+.fachada-sticker p:last-child{font-size:.72rem;color:var(--muted)}
+.rc-badge{
+  position:absolute;top:-1rem;left:-1rem;
+  background:var(--white);border-radius:12px;padding:.65rem 1rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.1);
+  font-size:.72rem;font-weight:800;color:var(--navy);
+  border:2px solid var(--green-l);
+}
+
+.sobre-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;
+  line-height:1.15;letter-spacing:-.025em;color:var(--dark);margin-bottom:1rem;
+}
+.sobre-text h2 em{color:var(--green);font-style:italic}
+.sobre-text p{font-size:.93rem;color:var(--mid);line-height:1.75;margin-bottom:1rem}
+.infos-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:.85rem;
+  margin:1.5rem 0;
+}
+.info-chip{
+  display:flex;align-items:flex-start;gap:.6rem;
+  background:var(--warm);border-radius:12px;padding:.85rem;
+}
+.info-chip-icon{
+  flex-shrink:0;width:32px;height:32px;background:var(--green-l);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:var(--green);
+}
+.info-chip p:first-child{font-size:.78rem;font-weight:700;color:var(--dark)}
+.info-chip p:last-child{font-size:.7rem;color:var(--muted);line-height:1.4}
+
+/* ── DEPOIMENTOS ─────────────────────────── */
+.reviews{padding:7rem 2rem;background:var(--navy);overflow:hidden;position:relative}
+.reviews::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 15% 50%,rgba(26,158,111,.1) 0%,transparent 55%),
+             radial-gradient(ellipse at 85% 30%,rgba(232,97,74,.08) 0%,transparent 55%);
+}
+.reviews-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.rev-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:1.75rem;transition:background .3s,border-color .3s,transform .3s;
+}
+.rev-card:hover{background:rgba(255,255,255,.08);border-color:rgba(26,158,111,.35);transform:translateY(-4px)}
+.rev-stars{color:#F59E0B;font-size:.88rem;margin-bottom:1rem;letter-spacing:.08em}
+.rev-text{
+  font-size:.88rem;color:rgba(255,255,255,.75);line-height:1.72;
+  font-style:italic;margin-bottom:1.25rem;
+}
+.rev-author{display:flex;align-items:center;gap:.75rem}
+.rev-ava{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.88rem;color:#fff;flex-shrink:0;
+}
+.rev-name{font-weight:700;font-size:.84rem;color:#fff}
+.rev-meta{font-size:.7rem;color:rgba(255,255,255,.42)}
+/* Google prova */
+.google-proof{
+  margin-top:2.5rem;display:inline-flex;align-items:center;gap:1.5rem;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:1.25rem 1.75rem;
+}
+.gp-score{text-align:center}
+.gp-score .gnum{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:#fff;line-height:1}
+.gp-score .gst{color:#F59E0B;font-size:.9rem}
+.gp-info p:first-child{color:#fff;font-weight:700;font-size:.93rem;margin-bottom:.2rem}
+.gp-info p:last-child{color:rgba(255,255,255,.45);font-size:.78rem}
+
+/* ── COMODIDADES ─────────────────────────── */
+.comod{padding:6rem 2rem;background:var(--warm)}
+.comod-inner{max-width:1100px;margin:0 auto}
+.comod-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;margin-top:0;
+}
+.comod-card{
+  background:var(--white);border-radius:16px;padding:1.4rem;
+  display:flex;align-items:flex-start;gap:.85rem;
+  border:1px solid rgba(0,0,0,.06);transition:box-shadow .25s,transform .25s;
+}
+.comod-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-3px)}
+.comod-icon{
+  flex-shrink:0;width:40px;height:40px;background:var(--green-l);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--green);
+}
+.comod-card h4{font-size:.84rem;font-weight:700;color:var(--dark);margin-bottom:.2rem}
+.comod-card p{font-size:.76rem;color:var(--muted);line-height:1.5}
+
+/* ── FAQ ─────────────────────────────────── */
+.faq{padding:7rem 2rem;background:var(--green);overflow:hidden}
+.faq-inner{max-width:860px;margin:0 auto}
+.faq .sec-head h2{color:#fff}
+.faq .sec-head p{color:rgba(255,255,255,.72)}
+.faq-item{
+  background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.18);border-radius:16px;
+  margin-bottom:1rem;overflow:hidden;transition:background .3s;
+}
+.faq-item:hover{background:rgba(255,255,255,.15)}
+.faq-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 1.5rem;background:transparent;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;
+  color:#fff;text-align:left;gap:1rem;
+}
+.faq-ico{
+  flex-shrink:0;width:30px;height:30px;background:rgba(255,255,255,.18);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transition:transform .3s,background .3s;color:#fff;
+}
+.faq-btn[aria-expanded="true"] .faq-ico{transform:rotate(45deg);background:var(--coral)}
+.faq-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .38s ease,padding .3s;
+  font-size:.86rem;color:rgba(255,255,255,.78);line-height:1.72;
+  padding:0 1.5rem;
+}
+.faq-body.open{max-height:260px;padding:0 1.5rem 1.25rem}
+
+/* ── CTA + MAPA ──────────────────────────── */
+.cta-map{padding:7rem 2rem;background:var(--dark);overflow:hidden;position:relative}
+.cta-map::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 40%,rgba(26,158,111,.1) 0%,transparent 60%);
+}
+.cta-map-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+/* CTA block */
+.cta-block{text-align:center;margin-bottom:5rem}
+.cta-block h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:900;
+  color:#fff;line-height:1.08;letter-spacing:-.03em;margin-bottom:1rem;
+}
+.cta-block h2 em{color:var(--green);font-style:italic}
+.cta-block p{color:rgba(255,255,255,.65);font-size:1rem;max-width:420px;margin:0 auto 2.25rem;line-height:1.65}
+.cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+/* Grid contato + mapa */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;
+}
+.contact-box{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:2rem;
+}
+.contact-box h3{
+  font-family:'Playfair Display',serif;font-size:1.2rem;
+  font-weight:700;color:#fff;margin-bottom:1.5rem;
+}
+.contact-list{display:flex;flex-direction:column;gap:1.1rem}
+.contact-item{display:flex;align-items:flex-start;gap:.85rem}
+.c-ico{
+  flex-shrink:0;width:38px;height:38px;background:rgba(26,158,111,.18);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--green);
+}
+.contact-item p:first-child{font-size:.76rem;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.2rem}
+.contact-item a,.contact-item p:last-child{font-size:.88rem;color:rgba(255,255,255,.75);text-decoration:none;transition:color .2s;line-height:1.5}
+.contact-item a:hover{color:var(--green)}
+.contact-socials{display:flex;gap:.75rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08)}
+.soc-btn{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);
+  text-decoration:none;transition:all .2s;
+}
+.soc-btn:hover{background:var(--green);color:#fff}
+/* Map placeholder */
+.map-box{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1;background:linear-gradient(135deg,#1a3e5f,#1a6e4f)}
+.map-link-btn{
+  position:absolute;bottom:1.25rem;right:1.25rem;
+  background:var(--white);color:var(--navy);font-weight:700;font-size:.78rem;
+  padding:.55rem 1rem;border-radius:50px;text-decoration:none;
+  display:flex;align-items:center;gap:.4rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.2);transition:all .2s;
+}
+.map-link-btn:hover{background:var(--green);color:#fff}
+
+/* ── FOOTER BOTTOM ───────────────────────── */
+footer{background:#0F1A28;padding:1.75rem 2rem;text-align:center}
+footer p{font-size:.72rem;color:rgba(255,255,255,.28);line-height:1.6}
+footer span{color:var(--green)}
+
+/* ── FLOAT WPP ───────────────────────────── */
+.float-wpp{
+  position:fixed;bottom:1.75rem;right:1.75rem;z-index:300;
+  background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,.45);
+  transition:transform .2s,box-shadow .2s;text-decoration:none;
+}
+.float-wpp:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(37,211,102,.55)}
+
+/* ── MOBILE ──────────────────────────────── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem;text-align:center}
+  .hero-sub,.hero-nota,.hero-btns,.hero-trust{justify-content:center;margin-left:auto;margin-right:auto;text-align:center}
+  .hero-btns{display:flex}
+  .hero-photo-card{max-width:340px;margin:0 auto}
+  .float-badge{right:0}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-divider{display:none}
+  .svc-grid{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+  .sobre-inner{grid-template-columns:1fr;gap:3rem;text-align:center}
+  .fachada-wrap{max-width:420px;margin:0 auto}
+  .infos-grid{grid-template-columns:1fr}
+  .info-chip{text-align:left}
+  .rev-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .nav-links,.btn-nav{display:none}
+  #mnav{display:flex}
+}
+@media(max-width:580px){
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .comod-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Pet Shop e Veterinária  <span>Shopping dos Animais</span></a>
+  <div class="nav-links">
+    <a href="#servicos">Servicos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#depoimentos">Avaliacoes</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="https://wa.me/556132070554?text=Oi!%20Quero%20agendar%20um%20servico" target="_blank" class="btn btn-green btn-nav" style="font-size:.8rem;padding:.65rem 1.3rem">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.528 5.857L.057 23.886l6.185-1.454A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.017-1.374l-.36-.213-3.727.876.9-3.622-.234-.373A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    Agendar
+  </a>
+  <button id="mnav" onclick="tmenu()" aria-label="Menu">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" id="mnavico"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+<div id="mmenu">
+  <button onclick="tmenu()" style="position:absolute;top:1.5rem;right:1.75rem;background:none;border:none;cursor:pointer">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#servicos" onclick="tmenu()">Servicos</a>
+  <a href="#sobre" onclick="tmenu()">Sobre</a>
+  <a href="#depoimentos" onclick="tmenu()">Avaliacoes</a>
+  <a href="#faq" onclick="tmenu()">FAQ</a>
+  <a href="#contato" onclick="tmenu()">Contato</a>
+  <a href="https://wa.me/556132070554?text=Oi!%20Quero%20agendar%20um%20servico" target="_blank" class="btn btn-green">Agendar agora</a>
+</div>
+
+
+<!-- ══ HERO — ATENÇÃO ═════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+
+    <!-- Esquerda -->
+    <div>
+      <p class="eyebrow rv">Asa Sul &bull; Brasilia, DF</p>
+      <h1 class="display rv" style="transition-delay:.08s">
+        Seu pet merece o <em>melhor</em> da Asa Sul.
+      </h1>
+      <p class="hero-sub rv" style="transition-delay:.16s">
+        Veterinaria, banho, tosa e pet shop em um so lugar. Cuidado completo para o seu melhor amigo, com carinho e profissionalismo.
+      </p>
+      <!-- Nota Google real -->
+      <div class="hero-nota rv" style="transition-delay:.22s">
+        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <p><strong>4.8</strong> no Google &bull; 79 avaliacoes verificadas</p>
+      </div>
+
+      <div class="hero-btns rv" style="transition-delay:.28s">
+        <a href="https://wa.me/556132070554?text=Oi!%20Quero%20agendar%20um%20servico%20para%20meu%20pet" target="_blank" class="btn btn-green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.528 5.857L.057 23.886l6.185-1.454A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.017-1.374l-.36-.213-3.727.876.9-3.622-.234-.373A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="tel:+556132070554" class="btn-ghost-w">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (61) 3207-0554
+        </a>
+      </div>
+
+      <div class="hero-trust rv" style="transition-delay:.35s">
+        <div class="trust-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Entrega disponivel
+        </div>
+        <div class="trust-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          Loja fisica
+        </div>
+        <div class="trust-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          Wi-Fi gratuito
+        </div>
+        <div class="trust-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Acessivel
+        </div>
+      </div>
+    </div>
+
+    <!-- Direita — foto fachada real -->
+    <div class="rv-r" style="transition-delay:.15s;position:relative">
+      <div class="hero-photo-card">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=700&q=85&fit=crop" alt="Pet Shop e Veterinária Shopping dos Animais / Asa Sul"/>
+        <div class="hero-photo-overlay"></div>
+        <div class="hero-photo-bottom">
+          <span class="hero-photo-tag">Asa Sul, Brasilia</span>
+          <div class="hero-google-badge">
+            <div class="grate">4.8</div>
+            <div class="gstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="gcount">79 avaliacoes</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge">
+        <p>Royal</p>
+        <p>Canin</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ STATS ══════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat rv">
+      <div class="stat-n">4.8</div>
+      <div class="stat-l">Nota Google</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat rv" style="transition-delay:.1s">
+      <div class="stat-n">79+</div>
+      <div class="stat-l">Avaliacoes</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat rv" style="transition-delay:.2s">
+      <div class="stat-n">3 em 1</div>
+      <div class="stat-l">Vet + Estetica + Loja</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat rv" style="transition-delay:.3s">
+      <div class="stat-n">Royal</div>
+      <div class="stat-l">Canin Parceiro</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SERVIÇOS — INTERESSE ═══════════════════════════════ -->
+<section class="services" id="servicos">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="sec-head rv">
+      <p class="eyebrow">O que oferecemos</p>
+      <h2>Tudo o que seu pet precisa,<br>em um so lugar</h2>
+      <p>Veterinaria especializada, estetica completa e pet shop com as melhores marcas do mercado.</p>
+    </div>
+    <div class="svc-grid">
+
+      <div class="svc-card rv-l">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&q=85&fit=crop" alt="Veterinaria"/>
+          <div class="svc-overlay"></div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-badge badge-green">Saude</span>
+          <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Clinica Veterinaria</h3>
+          <p>Consultas, vacinas, exames e acompanhamento preventivo com veterinarios especializados.</p>
+        </div>
+      </div>
+
+      <div class="svc-card rv" style="transition-delay:.12s">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=600&q=85&fit=crop" alt="Banho e Tosa"/>
+          <div class="svc-overlay"></div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-badge badge-coral">Estetica</span>
+          <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <h3>Banho e Tosa</h3>
+          <p>Looks variados, produtos premium, capricho no acabamento. O capricho que voce ve nos prints.</p>
+        </div>
+      </div>
+
+      <div class="svc-card rv-r" style="transition-delay:.1s">
+        <div class="svc-img">
+          <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=600&q=85&fit=crop" alt="Pet Shop"/>
+          <div class="svc-overlay"></div>
+        </div>
+        <div class="svc-body">
+          <span class="svc-badge badge-navy">Pet Shop</span>
+          <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <h3>Pet Shop & Farmacia</h3>
+          <p>Boa variedade de produtos, Royal Canin, acessorios, medicamentos e muito mais.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SOBRE — INTERESSE 2 ════════════════════════════════ -->
+<section class="sobre" id="sobre">
+  <div class="sobre-inner">
+
+    <!-- Imagem fachada -->
+    <div class="fachada-wrap rv-l">
+      <div class="fachada-frame">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=85&fit=crop" alt="Pet Shop e Veterinária Shopping dos Animais / Asa Sul"/>
+      </div>
+      <div class="fachada-sticker">
+        <div class="fachada-sticker-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p>CLS 207 Bloco C Loja 29</p>
+          <p>Asa Sul, Brasilia &mdash; DF</p>
+        </div>
+      </div>
+      <div class="rc-badge">Revendedor Oficial<br><strong>Royal Canin</strong></div>
+    </div>
+
+    <!-- Texto -->
+    <div class="sobre-text rv-r">
+      <p class="eyebrow">Quem somos</p>
+      <h2>Cuidado completo para o seu <em>melhor amigo</em></h2>
+      <p>O Pet Shop e Veterinária Shopping dos Animais / Asa Sul e um espaco completo de veterinaria, estetica e pet shop na Asa Sul. Unimos saude, beleza e produtos de qualidade em um ambiente acolhedor, acessivel e com atendimento personalizado.</p>
+      <p>Somos uma empresa liderada por empreendedoras, inclusiva, que acolhe toda a comunidade com respeito e profissionalismo.</p>
+
+      <div class="infos-grid">
+        <div class="info-chip">
+          <div class="info-chip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <p>Horario</p>
+            <p>Seg-Sex 08h-20h<br>Sab 08h-18h</p>
+          </div>
+        </div>
+        <div class="info-chip">
+          <div class="info-chip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div>
+            <p>Pagamentos</p>
+            <p>Cartao debito/credito<br>NFC &bull; Pix</p>
+          </div>
+        </div>
+        <div class="info-chip">
+          <div class="info-chip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div>
+            <p>Servicos</p>
+            <p>Entrega + Retirada<br>na loja + Local</p>
+          </div>
+        </div>
+        <div class="info-chip">
+          <div class="info-chip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <p>Estacionamento</p>
+            <p>Gratuito na rua<br>Acessivel cadeirante</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/556132070554?text=Oi!%20Quero%20saber%20mais%20sobre%20os%20servicos" target="_blank" class="btn btn-green">Falar no WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ DEPOIMENTOS — DESEJO ═══════════════════════════════ -->
+<section class="reviews" id="depoimentos">
+  <div class="reviews-inner">
+
+    <div class="rv" style="text-align:left">
+      <p class="eyebrow" style="color:rgba(255,255,255,.5);border:none">Avaliacoes reais no Google</p>
+      <h2 class="display" style="font-size:clamp(1.8rem,4vw,2.7rem);font-weight:700;color:#fff;letter-spacing:-.025em;line-height:1.15;max-width:520px">
+        Quem nos visita<br><em style="color:var(--green)">nao para de recomendar</em>
+      </h2>
+    </div>
+
+    <div class="rev-grid">
+
+      <!-- Review real 1 — Emanuelle Assis -->
+      <div class="rev-card rv">
+        <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rev-text">"Conhecemos o local por indicacao e hoje seguimos indicando a outras pessoas por todo cuidado e carinho com nossa cachorrinha no banho. Inclusive ela costuma dar bastante trabalho no banho, mas vemos que ela vai e volta feliz da vida."</p>
+        <div class="rev-author">
+          <div class="rev-ava" style="background:var(--coral)">E</div>
+          <div>
+            <p class="rev-name">Emanuelle Assis</p>
+            <p class="rev-meta">3 avaliacoes &bull; 1 foto &bull; ha 1 ano</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review real 2 — Marcella Frazao -->
+      <div class="rev-card rv" style="transition-delay:.12s">
+        <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rev-text">"Melhor petshop que ja fui, banhos excelentes, produtos maravilhosos que tem o preco super em conta, funcionarios atenciosos e super educados. Indico sempre!!"</p>
+        <div class="rev-author">
+          <div class="rev-ava" style="background:var(--green)">M</div>
+          <div>
+            <p class="rev-name">Marcella Frazao</p>
+            <p class="rev-meta">3 avaliacoes &bull; 7 fotos &bull; ha 2 anos</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews do resumo Google -->
+      <div class="rev-card rv" style="transition-delay:.24s">
+        <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rev-text">"Tratamento de primeira e boa variedade de produtos."<br><br>"Lugar com equipe profissional, amei como meu Pet foi tratado."<br><br>"O capricho no banho, na tosa e looks variados."</p>
+        <div class="rev-author">
+          <div class="rev-ava" style="background:var(--navy)">G</div>
+          <div>
+            <p class="rev-name">Clientes do Google</p>
+            <p class="rev-meta">Destaques das avaliacoes &bull; 4.8 estrelas</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Google proof badge -->
+    <div class="google-proof rv" style="margin-top:2.5rem">
+      <div class="gp-score">
+        <p class="gnum">4.8</p>
+        <p class="gst">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      </div>
+      <div style="width:1px;height:44px;background:rgba(255,255,255,.12)"></div>
+      <div class="gp-info">
+        <p>79 avaliacoes verificadas no Google</p>
+        <p>Pet Shop e Veterinária Shopping dos Animais / Asa Sul &bull; Asa Sul, Brasilia</p>
+      </div>
+      <a href="https://maps.app.goo.gl/icj7a3hhV6RBoS6o6" target="_blank" class="btn btn-outline-green" style="flex-shrink:0;font-size:.8rem;padding:.65rem 1.2rem">
+        Ver no Maps
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ COMODIDADES — DESEJO 2 ══════════════════════════════ -->
+<section class="comod">
+  <div class="comod-inner">
+    <div class="sec-head rv" style="margin-bottom:2.5rem">
+      <p class="eyebrow">Estrutura e comodidades</p>
+      <h2>Um espaco pensado<br>para voce e seu pet</h2>
+    </div>
+    <div class="comod-grid">
+
+      <div class="comod-card rv">
+        <div class="comod-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+        </div>
+        <div>
+          <h4>Wi-Fi Gratuito</h4>
+          <p>Conexao para voce enquanto aguarda seu pet</p>
+        </div>
+      </div>
+
+      <div class="comod-card rv" style="transition-delay:.08s">
+        <div class="comod-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <h4>Pagamento Facil</h4>
+          <p>Cartao credito, debito e NFC (aproximacao)</p>
+        </div>
+      </div>
+
+      <div class="comod-card rv" style="transition-delay:.16s">
+        <div class="comod-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h4>LGBTQ+ Friendly</h4>
+          <p>Espaco seguro e acolhedor para todos</p>
+        </div>
+      </div>
+
+      <div class="comod-card rv" style="transition-delay:.24s">
+        <div class="comod-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <div>
+          <h4>Acessibilidade Total</h4>
+          <p>Entrada, assento e estacionamento acessiveis</p>
+        </div>
+      </div>
+
+      <div class="comod-card rv" style="transition-delay:.32s">
+        <div class="comod-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div>
+          <h4>Entrega & Retirada</h4>
+          <p>Entrega a domicilio e retirada na loja</p>
+        </div>
+      </div>
+
+      <div class="comod-card rv" style="transition-delay:.4s">
+        <div class="comod-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <h4>Estacionamento</h4>
+          <p>Vaga gratuita na rua com acessibilidade</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FAQ ════════════════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="sec-head rv">
+      <p class="eyebrow" style="color:rgba(255,255,255,.6);border:none">Duvidas</p>
+      <h2 class="display">Perguntas frequentes</h2>
+      <p>Tudo que voce precisa saber antes de visitar.</p>
+    </div>
+    <div class="rv">
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false" onclick="tfaq(this)">
+          Quais os horarios de atendimento?
+          <div class="faq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-body">Segunda a Sexta: 08h as 20h &bull; Sabado: 08h as 18h &bull; Domingo: fechado. Para emergencias veterinarias, entre em contato antes: (61) 3207-0554.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false" onclick="tfaq(this)">
+          Precisam agendar banho e tosa?
+          <div class="faq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-body">Sim, recomendamos o agendamento para garantir o horario ideal e um atendimento dedicado ao seu pet. Agende facilmente pelo WhatsApp ou ligando para (61) 3207-0554.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false" onclick="tfaq(this)">
+          Atendem emergencias veterinarias?
+          <div class="faq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-body">Sim, durante o horario de funcionamento. Ligue antes para triagem e orientacoes: (61) 3207-0554. Para emergencias fora do horario, procure uma clinica 24h.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false" onclick="tfaq(this)">
+          Fazem entrega de produtos?
+          <div class="faq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-body">Sim! Oferecemos entrega a domicilio, retirada na loja e servico no local. Consulte condicoes e taxas pelo WhatsApp ou telefone.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false" onclick="tfaq(this)">
+          Quais formas de pagamento aceitam?
+          <div class="faq-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-body">Aceitamos cartao de credito, debito e pagamentos por dispositivo movel via NFC (aproximacao). Consulte sobre outras formas diretamente na loja.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA FINAL + CONTATO + MAPA ════════════════════════ -->
+<section class="cta-map" id="contato">
+  <div class="cta-map-inner">
+
+    <!-- CTA block -->
+    <div class="cta-block rv">
+      <p class="eyebrow" style="color:rgba(255,255,255,.45);border:none">Proximo passo</p>
+      <h2 class="display">
+        Traga seu <em>melhor amigo.</em>
+      </h2>
+      <p>Agende agora, va de carro ou peca entrega. Estamos na Asa Sul esperando por voce.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/556132070554?text=Oi!%20Quero%20agendar%20um%20servico%20para%20meu%20pet" target="_blank" class="btn btn-green" style="font-size:1rem;padding:1rem 2.2rem;box-shadow:0 12px 32px rgba(26,158,111,.35)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.528 5.857L.057 23.886l6.185-1.454A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.017-1.374l-.36-.213-3.727.876.9-3.622-.234-.373A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Agendar via WhatsApp
+        </a>
+        <a href="tel:+556132070554" class="btn-ghost-w">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (61) 3207-0554
+        </a>
+      </div>
+    </div>
+
+    <!-- Contato + mapa -->
+    <div class="contact-grid rv">
+
+      <!-- Dados -->
+      <div class="contact-box">
+        <h3>Onde nos encontrar</h3>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="c-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <p>Endereco</p>
+              <a href="https://maps.app.goo.gl/icj7a3hhV6RBoS6o6" target="_blank">CLS 207 Bloco C Loja 29<br>Asa Sul, Brasilia &mdash; DF</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <p>Telefone</p>
+              <a href="tel:+556132070554">(61) 3207-0554</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+            <div>
+              <p>Instagram</p>
+              <a href="https://www.instagram.com/shoppingdosanimaiss/" target="_blank">@shoppingdosanimaiss</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <p>Horario</p>
+              <p style="font-size:.88rem;color:rgba(255,255,255,.75);line-height:1.55">Seg&ndash;Sex: 08h as 20h<br>Sabado: 08h as 18h</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="https://wa.me/556132070554" target="_blank" class="soc-btn" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.528 5.857L.057 23.886l6.185-1.454A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.017-1.374l-.36-.213-3.727.876.9-3.622-.234-.373A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/shoppingdosanimaiss/" target="_blank" class="soc-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://maps.app.goo.gl/icj7a3hhV6RBoS6o6" target="_blank" class="soc-btn" aria-label="Google Maps">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mapa SVG ilustrativo com link real -->
+      <div class="rv" style="transition-delay:.15s">
+        <div class="map-box">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0">
+            <rect width="500" height="500" fill="#1a3a5f"/>
+            <!-- Ruas Asa Sul estilizadas -->
+            <line x1="0" y1="170" x2="500" y2="170" stroke="#2a5a8f" stroke-width="22"/>
+            <line x1="0" y1="330" x2="500" y2="330" stroke="#2a5a8f" stroke-width="14"/>
+            <line x1="0" y1="250" x2="500" y2="250" stroke="#1e8a5f" stroke-width="8" stroke-dasharray="20 10"/>
+            <line x1="160" y1="0" x2="160" y2="500" stroke="#2a5a8f" stroke-width="12"/>
+            <line x1="340" y1="0" x2="340" y2="500" stroke="#2a5a8f" stroke-width="20"/>
+            <line x1="80" y1="0" x2="80" y2="500" stroke="#2a5a8f" stroke-width="8"/>
+            <line x1="420" y1="0" x2="420" y2="500" stroke="#2a5a8f" stroke-width="8"/>
+            <!-- Quadras -->
+            <rect x="170" y="180" width="60" height="60" rx="4" fill="#2a4a7f" opacity=".6"/>
+            <rect x="170" y="340" width="60" height="60" rx="4" fill="#2a4a7f" opacity=".6"/>
+            <rect x="350" y="180" width="60" height="60" rx="4" fill="#2a4a7f" opacity=".6"/>
+            <rect x="350" y="340" width="60" height="60" rx="4" fill="#2a4a7f" opacity=".6"/>
+            <rect x="90" y="180" width="55" height="55" rx="4" fill="#2a4a7f" opacity=".5"/>
+            <rect x="90" y="340" width="55" height="55" rx="4" fill="#2a4a7f" opacity=".5"/>
+            <!-- Label CLS 207 -->
+            <rect x="170" y="260" width="160" height="20" rx="4" fill="#1a9e6f" opacity=".3"/>
+            <text x="250" y="275" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.6)">CLS 207</text>
+            <!-- PIN -->
+            <circle cx="250" cy="250" r="28" fill="rgba(26,158,111,.2)"/>
+            <circle cx="250" cy="250" r="16" fill="#1a9e6f"/>
+            <circle cx="250" cy="250" r="6" fill="#fff"/>
+            <!-- Sombra -->
+            <ellipse cx="250" cy="276" rx="10" ry="4" fill="rgba(0,0,0,.3)"/>
+            <!-- Rotulo -->
+            <rect x="160" y="285" width="180" height="34" rx="6" fill="rgba(255,255,255,.95)"/>
+            <text x="250" y="307" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#1a3a5f">Pet Shop e Veterinária </text>
+          </svg>
+          <a href="https://maps.app.goo.gl/icj7a3hhV6RBoS6o6" target="_blank" class="map-link-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Abrir no Google Maps
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>Pet Shop e Veterinária Shopping dos Animais / Asa Sul &bull; Veterinaria &bull; Pet Shop &bull; Banho &amp; Tosa</p>
+  <p>CLS 207 Bloco C Loja 29, Asa Sul, Brasilia &mdash; DF &bull; <span>(61) 3207-0554</span> &bull; <span>@shoppingdosanimaiss</span></p>
+  <p style="margin-top:.5rem">Empresa liderada por <span>empreendedoras</span> &bull; Espaco <span>LGBTQ+ friendly</span> &bull; Totalmente acessivel</p>
+</footer>
+
+
+<!-- FLOATING WPP -->
+<a href="https://wa.me/556132070554?text=Oi!%20Quero%20agendar%20um%20servico%20para%20meu%20pet" target="_blank" class="float-wpp" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.123 1.528 5.857L.057 23.886l6.185-1.454A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.017-1.374l-.36-.213-3.727.876.9-3.622-.234-.373A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+</a>
+
+
+<script>
+/* Nav scroll */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 70);
+  const ico = document.getElementById('mnavico');
+  if(ico) ico.setAttribute('stroke', window.scrollY > 70 ? '#1A1A1A' : 'rgba(255,255,255,.9)');
+});
+
+/* Mobile menu */
+function tmenu(){
+  document.getElementById('mmenu').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mmenu').classList.contains('open') ? 'hidden' : '';
+}
+
+/* Reveal on scroll */
+const rObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rObs.unobserve(e.target); }});
+}, {threshold:.06});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el => rObs.observe(el));
+
+/* FAQ */
+function tfaq(btn){
+  const body = btn.nextElementSibling;
+  const isOpen = btn.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll('.faq-btn').forEach(b => {
+    b.setAttribute('aria-expanded','false');
+    b.nextElementSibling.classList.remove('open');
+  });
+  if(!isOpen){ btn.setAttribute('aria-expanded','true'); body.classList.add('open'); }
+}
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>
